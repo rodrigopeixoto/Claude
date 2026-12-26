@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}b
 :focus-visible{outline:2px solid var(--blut);outline-offset:2px}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
-.app{max-width:1240px;margin:auto;padding:18px max(16px,3vw) 130px}
+.app{max-width:1240px;margin:auto;padding:18px max(16px,3vw) 176px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:26px}header .who{flex:1;padding-left:4px;line-height:1.3}header .who small{display:block}
 .c{width:50px;height:50px;flex:none;border-radius:50%;background:var(--card);display:grid;place-items:center;text-decoration:none;color:inherit}.c.k,.go,.on-k{background:var(--blk);color:var(--onb)}.c.s{width:44px;height:44px;background:var(--soft)}.c:active,.go:active,.pill:active{transform:scale(.96)}.c:disabled{opacity:.35;cursor:default}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));margin:auto;width:min(440px,calc(100vw - 24px));background:var(--card);border-radius:36px;padding:6px;display:flex;box-shadow:0 8px 30px #3d1f5a2e}
@@ -63,8 +63,9 @@ h1:focus{outline:none}.h3{font-size:1.0625rem;font-weight:600;line-height:1.3;le
 summary{min-height:48px;display:flex;align-items:center;margin-top:16px;font-weight:600;cursor:pointer}summary::before{content:"+";width:28px;font-size:1.375rem;font-weight:400}details[open]>summary::before{content:"−"}
 #aviso{background:#f8d5d8;color:#7d1220;border-radius:22px;padding:14px 20px;margin-bottom:22px;font-weight:600}#aviso button{text-decoration:underline;min-height:44px;font-weight:700}
 .dr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;background:var(--soft);border-radius:18px;padding:4px 6px 4px 18px}.del{color:var(--red)}
-#toast{position:fixed;inset:auto 0 100px;margin:auto;width:max-content;max-width:calc(100vw - 32px);background:#17171b;color:#fff;border-radius:99px;padding:4px 8px 4px 22px;display:flex;gap:10px;align-items:center;z-index:9;min-height:50px}#toast button{color:var(--lime);font-weight:600;min-height:42px;padding:0 14px}
-@media(min-width:1000px){.app{padding-left:264px;padding-bottom:60px}.chips{margin-inline:0;padding-inline:0;flex-wrap:wrap}nav{left:max(20px,calc(50vw - 600px));right:auto;bottom:auto;top:18px;margin:0;width:200px;flex-direction:column;padding:10px;gap:4px;border-radius:32px}nav>*,nav .x{display:flex;flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:52px;padding:0 18px;font-size:0.9375rem}nav .more{display:none}#toast{bottom:26px}}
+#fab{position:fixed;z-index:4;right:max(16px,calc(50vw - 220px));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px)}#fab .c{width:60px;height:60px;box-shadow:0 8px 24px #3d1f5a59}#fab .i{width:26px;height:26px}
+#toast{position:fixed;inset:auto 0 calc(max(14px,env(safe-area-inset-bottom)) + 156px);margin:auto;width:max-content;max-width:calc(100vw - 32px);background:#17171b;color:#fff;border-radius:99px;padding:4px 8px 4px 22px;display:flex;gap:10px;align-items:center;z-index:9;min-height:50px}#toast button{color:var(--lime);font-weight:600;min-height:42px;padding:0 14px}
+@media(min-width:1000px){.app{padding-left:264px;padding-bottom:110px}.chips{margin-inline:0;padding-inline:0;flex-wrap:wrap}nav{left:max(20px,calc(50vw - 600px));right:auto;bottom:auto;top:18px;margin:0;width:200px;flex-direction:column;padding:10px;gap:4px;border-radius:32px}nav>*,nav .x{display:flex;flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:52px;padding:0 18px;font-size:0.9375rem}nav .more[aria-current]{background:none;color:inherit}#fab{right:max(3vw,calc(50vw - 600px));bottom:26px}#toast{bottom:26px}}
 @media(max-width:760px){.two,.home{grid-template-columns:minmax(0,1fr);gap:30px}.weeks{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-height:520px) and (min-width:640px){dialog{width:min(800px,calc(100vw - 24px))}.fb,.fb details[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.fb>:not(.fd),.fb details>:not(.fd){grid-column:1/-1}label{margin-top:10px}.acts{margin-top:8px}}
 @media(max-width:380px){.dark,.card{padding:16px}.year{padding-inline:0}}
@@ -74,6 +75,7 @@ summary{min-height:48px;display:flex;align-items:center;margin-top:16px;font-wei
 <div id="aviso" role="alert" hidden></div>
 <main id="main"><p class="mut">Abrindo seu ano...</p></main>
 <footer class="mut mt" id="foot"></footer></div>
+<div id="fab"></div>
 <nav id="nav" aria-label="Seções"></nav>
 <dialog id="dlg" aria-labelledby="dlg-h"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -277,8 +279,8 @@ const ro=new ResizeObserver(()=>{mount();chart()});
 function render(){const m=$('#main'),fk=document.activeElement?.dataset?.k,old={},re=document.activeElement?.id;
  m.querySelectorAll('[data-t]').forEach(e=>old[e.dataset.t]=e.style.cssText);
  const H=new Date().getHours(),t=ui.tab,when=real()<0?(real()===-1?'Falta 1 dia':`Faltam ${-real()} dias`):`${DIAS[today()%7]}, ${dm(today())}`;
- $('#head').innerHTML=(t==='visao'?`<span class="c" style="background:var(--lime);color:var(--on)">${ic('visao')}</span><div class="who"><b style="font-weight:600">${H<5||H>17?'Boa noite':H<12?'Bom dia':'Boa tarde'}</b><small>${when}</small></div>`:`<a class="c" href="#visao" aria-label="Voltar ao início">${ic('left')}</a><div class="who"><b style="font-weight:600">${TABS.find(x=>x[0]===t)[1]}</b><small>${when}</small></div>`)+`<button class="c k" data-a="novo" id="b-novo" aria-label="${t==='metas'?'Nova meta':t==='habitos'?'Novo hábito':'Nova tarefa'}">${ic('plus')}</button><button class="c" data-a="mais" id="b-mais" aria-label="Mais opções">${ic('more')}</button>`;
- const ex=TABS.slice(4).some(x=>x[0]===t);$('#nav').innerHTML=TABS.map(([k,l],i)=>`<a href="#${k}" class="${i>3?'x':''}" ${k===t?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('')+`<button class="more" data-a="mais" ${ex?'aria-current="true"':''}>${ic('more')}Mais</button>`;
+ $('#head').innerHTML=(t==='visao'?`<span class="c" style="background:var(--lime);color:var(--on)">${ic('visao')}</span><div class="who"><b style="font-weight:600">${H<5||H>17?'Boa noite':H<12?'Bom dia':'Boa tarde'}</b><small>${when}</small></div>`:`<a class="c" href="#visao" aria-label="Voltar ao início">${ic('left')}</a><div class="who"><b style="font-weight:600">${TABS.find(x=>x[0]===t)[1]}</b><small>${when}</small></div>`);$('#fab').innerHTML=`<button class="c k" data-a="novo" id="b-novo" aria-label="${t==='metas'?'Nova meta':t==='habitos'?'Novo hábito':'Nova tarefa'}">${ic('plus')}</button>`;
+ const ex=TABS.slice(4).some(x=>x[0]===t);$('#nav').innerHTML=TABS.map(([k,l],i)=>`<a href="#${k}" class="${i>3?'x':''}" ${k===t?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('')+`<button class="more" data-a="mais" id="b-mais" ${ex?'aria-current="true"':''}>${ic('more')}Mais</button>`;
  m.innerHTML=V[ui.tab]();
  const mv=[...m.querySelectorAll('[data-t]')].filter(e=>old[e.dataset.t]).map(e=>[e,e.style.cssText]);
  mv.forEach(([e])=>e.style.cssText=old[e.dataset.t]);m.offsetWidth;mv.forEach(([e,c])=>e.style.cssText=c);
